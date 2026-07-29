@@ -27,7 +27,7 @@ console.log(`\nErgebnis nach ${ITERATIONS} simulierten Deck-Ziehungen:\n`);
 console.log('Frage'.padEnd(50), 'gezogen', 'meine Erfolgsquote');
 
 cards.forEach((c) => {
-  const stat = c.user_stats.find((s) => s.user_id === USER_ID);
+  const stat = c.user_stats.find((s) => s.user_id.toString() === USER_ID);
   const rate = stat && stat.total_attempts > 0
     ? `${Math.round((stat.correct_answers / stat.total_attempts) * 100)}% (${stat.total_attempts}x)`
     : 'nie versucht';

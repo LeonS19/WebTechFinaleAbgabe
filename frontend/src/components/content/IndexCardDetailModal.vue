@@ -116,7 +116,7 @@ const emit = defineEmits([
   'cardDeleted',
 ])
 
-const BASE_URL = 'http://localhost:3000/api/v1'
+const BASE_URL = 'https://lffwd8s4-3000.euw.devtunnels.ms/api/v1'
 
 const localAttachments = ref([...(props.card.attachments || [])])
 

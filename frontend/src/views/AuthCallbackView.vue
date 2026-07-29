@@ -18,7 +18,7 @@ onMounted(async () => {
   }
 
   try {
-    const res = await fetch(`http://localhost:3000/api/v1/auth/exchange`, {
+    const res = await fetch(`https://lffwd8s4-3000.euw.devtunnels.ms/api/v1/auth/exchange`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),

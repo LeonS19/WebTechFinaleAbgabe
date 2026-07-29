@@ -97,7 +97,7 @@ await apolloServer.start();
 // MIDDLEWARE
 // ============================================
 app.use(cors({
-  origin: env.FRONTEND_URL,
+  origin: [env.FRONTEND_URL, "https://lffwd8s4-5173.euw.devtunnels.ms"],
   credentials: true,
 }));
 

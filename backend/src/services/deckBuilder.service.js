@@ -4,7 +4,7 @@ const CONFIDENCE_THRESHOLD = 10; // Versuche, ab denen die Statistik als verläs
 const DECK_SIZE = 20;
 
 function calculateCardWeight(card, userId) {
-  const userStat = card.user_stats.find(s => s.user_Id === userId);
+  const userStat = card.user_stats.find(s => s.user_id.toString() === userId);
 
   if (!userStat || userStat.total_attempts === 0) { //Karte wurde noch nie abgefragt
     return 1.0;
