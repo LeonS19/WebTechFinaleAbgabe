@@ -137,7 +137,7 @@ async function submit() {
       await Promise.all(selectedFiles.value.map(file => {
         const formData = new FormData();
         formData.append('file', file);
-        return fetch(`http://100.74.83.59:3000/api/v1/index-cards/${card.id}/attachments`, {
+        return fetch(`https://milefiz-vm.tailbdd4ed.ts.net/api/v1/index-cards/${card.id}/attachments`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
           body: formData,

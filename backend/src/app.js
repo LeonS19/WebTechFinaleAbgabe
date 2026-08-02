@@ -97,7 +97,7 @@ await apolloServer.start();
 // MIDDLEWARE
 // ============================================
 app.use(cors({
-  origin: [env.FRONTEND_URL, "http://100.74.83.59:5173"],
+  origin: [env.FRONTEND_URL, "https://milefiz-vm.tailbdd4ed.ts.net"],
   credentials: true,
 }));
 

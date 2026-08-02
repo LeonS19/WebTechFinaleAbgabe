@@ -23,7 +23,7 @@ const name = ref('');
 const email = ref('');
 const error = ref('');
 const success = ref('');
-const BASE_URL = 'http://100.74.83.59:3000/api/v1';
+const BASE_URL = 'https://milefiz-vm.tailbdd4ed.ts.net/api/v1';
 
 function registerWithGoogle() {
   window.location.href = `${BASE_URL}/auth/google`;
