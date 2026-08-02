@@ -22,11 +22,11 @@ const authLink = new ApolloLink((operation, forward) => {
 })
 
 const httpLink = createHttpLink({
-  uri: 'https://lffwd8s4-3000.euw.devtunnels.ms/graphql',
+  uri: 'http://100.74.83.59:3000/graphql',
 })
 
 const wsLink = new GraphQLWsLink(createClient({
-  url: 'wss://lffwd8s4-3000.euw.devtunnels.ms/graphql',
+  url: 'wss://100.74.83.59:3000/graphql',
   connectionParams: () => ({
     authorization: `Bearer ${localStorage.getItem('token') || ''}`,
   }),

@@ -137,7 +137,7 @@ async function submit() {
       await Promise.all(selectedFiles.value.map(file => {
         const formData = new FormData();
         formData.append('file', file);
-        return fetch(`https://lffwd8s4-3000.euw.devtunnels.ms/api/v1/index-cards/${card.id}/attachments`, {
+        return fetch(`http://100.74.83.59:3000/api/v1/index-cards/${card.id}/attachments`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
           body: formData,

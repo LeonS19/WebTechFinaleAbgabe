@@ -9,6 +9,7 @@ const required = [
   'WEBAUTHN_RP_ID',
   'WEBAUTHN_ORIGIN',
   'FRONTEND_URL',
+  'BACKEND_URL',
 ];
 
 for (const key of required) {
@@ -33,4 +34,5 @@ export const env = {
   UPLOAD_DIR:           process.env.UPLOAD_DIR || './uploads',
   MAX_FILE_SIZE_MB:     parseInt(process.env.MAX_FILE_SIZE_MB || '10'),
   FRONTEND_URL:         process.env.FRONTEND_URL,
+  BACKEND_URL:         process.env.BACKEND_URL,
 };
