@@ -17,7 +17,7 @@ import { startAuthentication } from '@simplewebauthn/browser';
 
 const router = useRouter();
 const error = ref('');
-const BASE_URL = 'https://lffwd8s4-3000.euw.devtunnels.ms/api/v1';
+const BASE_URL = 'https://milefiz-vm.tailbdd4ed.ts.net/api/v1';
 
 function loginWithGoogle() {
   window.location.href = `${BASE_URL}/auth/google`;

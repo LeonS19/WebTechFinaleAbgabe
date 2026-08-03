@@ -113,7 +113,7 @@ class ChatWindowElement extends HTMLElement {
     this.resetMessages()
     this.loadMessages(myConnectionId)
 
-    this._ws = new WebSocket('wss://lffwd8s4-3000.euw.devtunnels.ms/chat')
+    this._ws = new WebSocket('wss://milefiz-vm.tailbdd4ed.ts.net/chat')
 
     this._ws.onopen = () => {
       this._connected = true
@@ -219,7 +219,7 @@ class ChatWindowElement extends HTMLElement {
     if (!token || !chatId) return
 
     try {
-      const res = await fetch('https://lffwd8s4-3000.euw.devtunnels.ms/graphql', {
+      const res = await fetch('https://milefiz-vm.tailbdd4ed.ts.net/graphql', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -289,7 +289,7 @@ class ChatWindowElement extends HTMLElement {
     }
 
     try {
-      const res = await fetch('https://lffwd8s4-3000.euw.devtunnels.ms/graphql', {
+      const res = await fetch('https://milefiz-vm.tailbdd4ed.ts.net/graphql', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
