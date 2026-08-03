@@ -64,7 +64,7 @@
           <div v-if="myStat" class="stats-grid">
             <div class="stat-box">
               <span class="stat-value">{{ myStat.correctAnswers }} / {{ myStat.totalAttempts }}</span>
-              <span class="stat-label">Richtige Antworten</span>
+              <span class="stat-label">Erfolgsquote</span>
             </div>
           </div>
           <p v-else class="placeholder-small">Du hast diese Karte noch nicht beantwortet</p>

@@ -2,6 +2,7 @@ import * as IndexCardService from './indexCard.service.js';
 
 const CONFIDENCE_THRESHOLD = 10; // Versuche, ab denen die Statistik als verlässlich gilt
 const DECK_SIZE = 20;
+const MIN_CARDS_REQUIRED = 5;
 
 function calculateCardWeight(card, userId) {
   const userStat = card.user_stats.find(s => s.user_id.toString() === userId);
@@ -13,7 +14,7 @@ function calculateCardWeight(card, userId) {
   const successRate = userStat.correct_answers / userStat.total_attempts;
   const confidence = Math.min(userStat.total_attempts / CONFIDENCE_THRESHOLD, 1);
 
-   // wenig Versuche → Gewicht bleibt nah an 1 (unsicher, eher wieder zeigen)
+  // wenig Versuche → Gewicht bleibt nah an 1 (unsicher, eher wieder zeigen)
   // viele Versuche + gute successRate → Gewicht sinkt stark
   return 1.0 - (successRate * confidence);
 }
@@ -39,11 +40,30 @@ function weightedSampleWithoutReplacement(cards, weights, count) {
   return selected;
 }
 
-// Einziger "öffentlicher" Export — wird von run.service.js aufgerufen
-export async function buildRunDeck(cards, userId) {
-  const weights = cards.map(card => calculateCardWeight(card, userId));
-  const deckSize = Math.min(DECK_SIZE, cards.length);
+function filterByTags(cards, tags) {
+  if (!tags || tags.length === 0) {
+    return cards;
+  }
+  return cards.filter(card =>
+    card.tags.some(cardTag => tags.includes(cardTag))
+  );
+}
 
-  const drawnCards = weightedSampleWithoutReplacement(cards, weights, deckSize);
+// Einziger "öffentlicher" Export — wird von run.service.js aufgerufen
+export async function buildRunDeck(cards, userId, tags) {
+  const filteredCards = filterByTags(cards, tags);
+
+  if (filteredCards.length < MIN_CARDS_REQUIRED) {
+    throw new Error(
+      tags && tags.length > 0
+        ? 'Zu wenige Karteikarten mit den ausgewählten Tags (mind. 5 erforderlich).'
+        : 'Zu wenige Karteikarten in der Lerngruppe (mind. 5 erforderlich).'
+    );
+  }
+
+  const weights = filteredCards.map(card => calculateCardWeight(card, userId));
+  const deckSize = Math.min(DECK_SIZE, filteredCards.length);
+
+  const drawnCards = weightedSampleWithoutReplacement(filteredCards, weights, deckSize);
   return drawnCards.map(c => c.id);
 }

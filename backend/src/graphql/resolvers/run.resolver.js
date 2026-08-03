@@ -61,7 +61,7 @@ export const runResolvers = {
   Mutation: {
     startRun: async (
       _,
-      { studyGroupId, selectedStartFieldPosition, characterId },
+      { studyGroupId, selectedStartFieldPosition, characterId, tags },
       context,
     ) => {
       if (!context.user) {
@@ -72,6 +72,7 @@ export const runResolvers = {
         studyGroupId,
         selectedStartFieldPosition,
         characterId,
+        tags
       );
     },
 

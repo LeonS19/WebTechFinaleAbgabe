@@ -362,7 +362,7 @@ type Mutation {
     bereits ein aktiver Run des Users in dieser Gruppe, wird dieser stattdessen
     zurückgegeben statt ein zweiter angelegt.
     """
-    startRun(studyGroupId: ID!, selectedStartFieldPosition: Int!, characterId: Int!): Run!
+    startRun(studyGroupId: ID!, selectedStartFieldPosition: Int!, characterId: Int!, tags: [String!]): Run!
 
     "Beendet einen Run manuell (Aufgabe oder Abbruch)."
     endRun(runId: ID!, successful: Boolean!): Run!

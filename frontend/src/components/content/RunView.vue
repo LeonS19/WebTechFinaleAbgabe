@@ -1,5 +1,6 @@
 <template>
   <div class="run-view">
+    <p v-if="actionError" class="run-error">{{ actionError }}</p>
     <transition name="run-notification">
       <div v-if="eventNotification" class="run-notification">{{ eventNotification }}</div>
     </transition>
@@ -18,6 +19,29 @@
           <img :src="characterPreview(n)" alt="Charakter-Vorschau" />
         </button>
       </div>
+    </div>
+
+    <div v-else-if="!tagsConfirmed" class="tag-select">
+      <h3>Tags auswählen (optional)</h3>
+      <p class="tag-select-hint">Nur Karteikarten mit mindestens einem der ausgewählten Tags landen im Run-Deck.</p>
+
+      <button class="tag-select-confirm" @click="tagsConfirmed = true">
+        {{ selectedTags.length ? 'Weiter mit Auswahl' : 'Ohne Tag-Filter starten' }}
+      </button>
+      
+      <div class="tag-filters" v-if="availableTags.length">
+        <span
+          v-for="tag in availableTags"
+          :key="tag"
+          class="tag-chip"
+          :class="{ active: selectedTags.includes(tag) }"
+          @click="toggleTag(tag)"
+          >{{ tag }}</span
+        >
+      </div>
+      <p v-else class="tag-select-hint">Keine Tags in dieser Lerngruppe vorhanden.</p>
+
+
     </div>
 
     <template v-else>
@@ -50,7 +74,6 @@
       />
     </template>
 
-    <p v-if="actionError" class="run-error">{{ actionError }}</p>
   </div>
 </template>
 
@@ -73,6 +96,37 @@ const props = defineProps({
   username: { type: String, default: '' },
 })
 const emit = defineEmits(['runEnded'])
+
+const tagsConfirmed = ref(false)
+const selectedTags = ref([])
+
+const GET_CARD_TAGS = gql`
+  query GetIndexCardsForTags($studyGroupId: ID!) {
+    getIndexCards(studyGroupId: $studyGroupId) {
+      id
+      tags
+    }
+  }
+`
+
+const { result: cardTagsResult } = useQuery(
+  GET_CARD_TAGS,
+  () => ({ studyGroupId: props.studyGroupId }),
+  () => ({ enabled: !!props.studyGroupId }),
+)
+
+const availableTags = computed(() => {
+  const cards = cardTagsResult.value?.getIndexCards ?? []
+  return [...new Set(cards.flatMap((c) => c.tags || []))]
+})
+
+function toggleTag(tag) {
+  if (selectedTags.value.includes(tag)) {
+    selectedTags.value = selectedTags.value.filter((t) => t !== tag)
+  } else {
+    selectedTags.value.push(tag)
+  }
+}
 
 // ---- Map laden ----
 const GET_MAP = gql`
@@ -189,8 +243,8 @@ const ON_RUN_UPDATED = gql`
 // D.h. der Klick auf ein Startfeld dient bei einem bestehenden Run praktisch nur
 // als "Weiter"-Klick — angezeigt wird danach trotzdem immer der korrekte Fortschritt.
 const START_RUN = gql`
-  mutation StartRun($studyGroupId: ID!, $selectedStartFieldPosition: Int!, $characterId: Int!) {
-    startRun(studyGroupId: $studyGroupId, selectedStartFieldPosition: $selectedStartFieldPosition, characterId: $characterId) {
+  mutation StartRun($studyGroupId: ID!, $selectedStartFieldPosition: Int!, $characterId: Int!, $tags: [String!]) {
+    startRun(studyGroupId: $studyGroupId, selectedStartFieldPosition: $selectedStartFieldPosition, characterId: $characterId, tags: $tags) {
       id
       successful
       currentPosition
@@ -421,6 +475,7 @@ watch(
 
     run.value = activeRun
     selectedCharacter.value = activeRun.characterId
+    tagsConfirmed.value = true
     mapPhase.value = 'select-next'
 
     if (activeRun.activeCombat) {
@@ -509,6 +564,7 @@ async function onFieldSelected(field) {
         studyGroupId: props.studyGroupId,
         selectedStartFieldPosition: field.position,
         characterId: selectedCharacter.value,
+        tags: selectedTags.value,
       })
       run.value = data.startRun
       mapPhase.value = 'select-next'
@@ -759,5 +815,36 @@ onUnmounted(() => {
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
   margin: 0;
+}
+
+.tag-select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.tag-select-hint {
+  color: var(--color-text);
+  opacity: 0.7;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.tag-select-confirm {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #4f8ef7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tag-select-confirm:hover {
+  background: #3f7de0;
 }
 </style>

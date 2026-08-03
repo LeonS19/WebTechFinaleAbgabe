@@ -26,6 +26,7 @@ export async function startRun(
   studyGroupId,
   selectedStartFieldPosition,
   characterId,
+  tags
 ) {
   await checkPermission(userId, studyGroupId, ["ADMIN", "MODERATOR", "MEMBER"]);
 
@@ -78,7 +79,7 @@ export async function startRun(
     characterId,
   );
 
-  const deckCardIds = await buildRunDeck(availableCards, userId);
+  const deckCardIds = await buildRunDeck(availableCards, userId, tags);
   await createRunDeck(run.id, deckCardIds);
 
   return run;
